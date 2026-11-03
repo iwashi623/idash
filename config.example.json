@@ -1,0 +1,7 @@
+{
+  "contest": "custom",
+  "title": "Dummy",
+  "targets": [{ "name": "local", "ip": "127.0.0.1" }],
+  "bench_cmd": "bash ./dummy-bench.sh",
+  "work_dir": "."
+}

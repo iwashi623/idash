@@ -1,0 +1,74 @@
+{
+  "isucon5-qualify": {
+    "title": "ISUCON5 予選",
+    "bench_cmd": "echo \"create database isucon5q\" | sudo mysql; cat webapp/sql/isucon5q.dev.sql | sudo mysql isucon5q && ./bench.sh"
+  },
+  "isucon6-qualify": {
+    "title": "ISUCON6 予選",
+    "bench_cmd": "cd isucon6q && ./isucon6q-bench"
+  },
+  "isucon7-qualify": {
+    "title": "ISUCON7 予選 (isubata)",
+    "bench_cmd": "cd isubata/bench && bin/bench -remotes=127.0.0.1 -output result.json",
+    "bench_cmd_remote": "cd isubata/bench && bin/bench -remotes={{ip}} -output result.json",
+    "result_file": "isubata/bench/result.json"
+  },
+  "isucon8-qualify": {
+    "title": "ISUCON8 予選 (torb)",
+    "bench_cmd": "cd torb/bench && bin/bench -remotes=127.0.0.1 -output result.json",
+    "bench_cmd_remote": "cd torb/bench && bin/bench -remotes={{ip}} -output result.json",
+    "result_file": "torb/bench/result.json"
+  },
+  "isucon9-qualify": {
+    "title": "ISUCON9 予選 (isucari)",
+    "bench_cmd": "cd isucari && bin/benchmarker",
+    "bench_cmd_remote": "cd isucari && bin/benchmarker -target-url http://{{ip}}:8000"
+  },
+  "isucon9-final": {
+    "title": "ISUCON9 本選 (isutrain)",
+    "bench_cmd": "cd isutrain/bench && make"
+  },
+  "isucon10-qualify": {
+    "title": "ISUCON10 予選 (isuumo)",
+    "bench_cmd": "cd isuumo/bench && ./bench -target-url http://127.0.0.1",
+    "bench_cmd_remote": "cd isuumo/bench && ./bench -target-url http://{{ip}}"
+  },
+  "isucon10-final": {
+    "title": "ISUCON10 本選 (xsuportal)",
+    "bench_cmd": "sudo systemctl start envoy xsuportal-api-$LANG xsuportal-web-$LANG && cd benchmarker && bin/benchmarker"
+  },
+  "isucon11-qualify": {
+    "title": "ISUCON11 予選 (isucondition)",
+    "bench_cmd": "cd bench && ./bench -all-addresses 127.0.0.11 -target 127.0.0.11:443 -tls -jia-service-url http://127.0.0.1:4999",
+    "bench_cmd_remote": "cd bench && ./bench -all-addresses {{ip}} -target {{ip}}:443 -tls -jia-service-url http://{{bench_ip}}:4999"
+  },
+  "isucon11-final": {
+    "title": "ISUCON11 本選",
+    "bench_cmd": "cd benchmarker && ./bin/benchmarker -target localhost:443 -tls",
+    "bench_cmd_remote": "cd benchmarker && ./bin/benchmarker -target {{ip}}:443 -tls"
+  },
+  "isucon12-qualify": {
+    "title": "ISUCON12 予選",
+    "bench_cmd": "cd bench && ./bench -target-addr 127.0.0.1:443",
+    "bench_cmd_remote": "cd bench && ./bench -target-addr {{ip}}:443"
+  },
+  "isucon12-final": {
+    "title": "ISUCON12 本選",
+    "bench_cmd": "ISUXBENCH_TARGET=127.0.0.1 ./bin/benchmarker --stage=prod --request-timeout=10s --initialize-request-timeout=60s",
+    "bench_cmd_remote": "ISUXBENCH_TARGET={{ip}} ./bin/benchmarker --stage=prod --request-timeout=10s --initialize-request-timeout=60s"
+  },
+  "isucon13": {
+    "title": "ISUCON13 (isupipe)",
+    "bench_cmd": "cd ~ && ./bench run --enable-ssl",
+    "bench_cmd_remote": "cd ~ && ./bench run --enable-ssl --nameserver {{ip}} --webapp {{ip}}",
+    "result_file": "/tmp/result.json"
+  },
+  "isucon14": {
+    "title": "ISUCON14 (isuride)",
+    "bench_cmd": "cd ~ && ./bench run . run --addr 127.0.0.1:443 --target https://isuride.xiv.isucon.net --payment-url http://127.0.0.1:12346 --payment-bind-port 12346",
+    "bench_cmd_remote": "cd ~ && ./bench run . run --addr {{ip}}:443 --target https://isuride.xiv.isucon.net --payment-url http://{{bench_ip}}:12346 --payment-bind-port 12346"
+  },
+  "custom": {
+    "title": "Custom"
+  }
+}

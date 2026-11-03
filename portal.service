@@ -1,0 +1,19 @@
+[Unit]
+Description=ISUCON practice portal (bench enqueue from the browser)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=isucon
+Group=isucon
+WorkingDirectory=/home/isucon
+Environment=PORT=9000
+EnvironmentFile=-/home/isucon/portal/env
+ExecStart=/home/isucon/portal/portal -config /home/isucon/portal/config.json -data /home/isucon/portal/data -addr :${PORT}
+Restart=on-failure
+RestartSec=3
+KillMode=control-group
+
+[Install]
+WantedBy=multi-user.target
